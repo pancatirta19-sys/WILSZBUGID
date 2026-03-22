@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>WA Interface</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+    --bg1:#0b1f2a;
+    --bg2:#102c3a;
+    --bg3:#17485f;
+    --accent:#25d366;
+    --accent2:#1ccf6f;
+    --glass:rgba(255,255,255,0.14);
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Inter, Arial, sans-serif;
+    background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));
+    color:white;
+}
+
+/* PHONE */
+.phone{
+    width:360px;
+    height:640px;
+    border-radius:28px;
+    padding:22px;
+    background:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0.06));
+    backdrop-filter:blur(18px);
+    box-shadow:0 30px 60px rgba(0,0,0,0.65);
+    animation:fade .7s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(15px)}
+    to{opacity:1; transform:translateY(0)}
+}
+
+.center{text-align:center}
+
+/* LOGIN */
+.logo{
+    width:90px;
+    height:90px;
+    margin:75px auto 14px;
+    border-radius:26px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:46px;
+    font-weight:800;
+    color:#003b1e;
+    box-shadow:0 15px 35px rgba(0,0,0,.45);
+}
+
+.subtitle{
+    font-size:13px;
+    opacity:.85;
+    margin-bottom:22px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    margin:8px 0;
+    font-size:15px;
+    background:rgba(255,255,255,0.95);
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:16px;
+    margin-top:10px;
+    font-weight:700;
+    font-size:15px;
+    background:linear-gradient(135deg,var(--accent),#18b85a);
+    color:#003b1e;
+    cursor:pointer;
+    transition:.25s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 25px rgba(0,0,0,.45);
+}
+
+.error{
+    color:#ffbcbc;
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* MENU */
+.menu{display:none}
+
+.option{
+    padding:12px 14px;
+    border-radius:14px;
+    background:var(--glass);
+    margin:7px 0;
+    cursor:pointer;
+    transition:.25s;
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.option:hover{
+    background:rgba(255,255,255,.22);
+}
+
+.option.active{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#003b1e;
+    font-weight:700;
+    box-shadow:0 8px 22px rgba(0,0,0,.45);
+}
+
+.status{
+    margin-top:14px;
+    font-size:14px;
+    color:#dff;
+    text-align:center;
+    min-height:18px;
+}
+
+.small{
+    font-size:11px;
+    opacity:.6;
+    margin-top:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- LOGIN -->
+<div id="login" class="center">
+    <div class="logo">W</div>
+    <div class="subtitle">Secure Access</div>
+    <input id="pw" type="password" placeholder="Password">
+    <button onclick="login()">LOGIN</button>
+    <div id="error" class="error"></div>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="menu">
+    <div class="center">
+        <input type="text" placeholder="Nomor +62xxxx">
+    </div>
+
+    <div class="option" onclick="selectBug(this)">Ban WA</div>
+    <div class="option" onclick="selectBug(this)">Bug WA</div>
+    <div class="option" onclick="selectBug(this)">Shadow WA</div>
+    <div class="option" onclick="selectBug(this)">Blank HP</div>
+    <div class="option" onclick="selectBug(this)">Unban WA</div>
+
+    <button onclick="kirim()">PROSES</button>
+
+    <div id="status" class="status"></div>
+    <div class="small center">Interface Demo</div>
+</div>
+
+</div>
+
+<script>
+const PASSWORD = "WilsonTheBug";
+
+function login(){
+    const pw = document.getElementById("pw").value;
+    if(pw !== PASSWORD){
+        document.getElementById("error").innerText = "Password salah";
+    }else{
+        document.getElementById("login").style.display="none";
+        document.getElementById("menu").style.display="block";
+    }
+}
+
+function selectBug(el){
+    document.querySelectorAll(".option")
+    .forEach(o=>o.classList.remove("active"));
+    el.classList.add("active");
+}
+
+function kirim(){
+    const status = document.getElementById("status");
+    status.innerText = "⏳ Processing...";
+    setTimeout(()=>{
+        status.innerText = "✔ Success";
+    },1200);
+}
+</script>
+
+</body>
+</html>
